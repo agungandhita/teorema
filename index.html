@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pembelajaran Interaktif Teorema Pythagoras</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Calm Teal and Slate -->
+    <!-- Application Structure Plan: A single-page scrolling application with a sticky navigation bar is chosen over a linear slide format to allow for non-linear, self-paced learning, which is more engaging for students. The structure is thematic: introduction, interactive concept exploration, a practical calculator with examples, and a self-assessment quiz. This flow guides the student from concrete examples to abstract concepts and then to practical application, reinforcing learning. -->
+    <!-- Visualization & Content Choices: 1. Pythagoras Concept (Slide 5-6) -> Goal: Organize/Relationships -> Viz: Interactive Canvas Diagram -> Interaction: User adjusts sides 'a' and 'b' with sliders; canvas updates squares' areas and formula calculation in real-time. Justification: Visually and dynamically demonstrates the relationship a²+b²=c², making the abstract concept tangible and intuitive. Method: Vanilla JS Canvas API. 2. Example Problems (Slide 7-8) -> Goal: Inform -> Presentation: Interactive Calculator with side-by-side examples -> Interaction: User inputs any two sides to calculate the third, can click to view step-by-step solutions for preset examples. Justification: Moves from passive consumption to active problem-solving, providing instant tools and scaffolding. Method: HTML forms, Vanilla JS. 3. Practice Problems (Slide 9) -> Goal: Compare -> Presentation: Interactive Quiz -> Interaction: User inputs answers and gets immediate feedback. Justification: Provides instant self-assessment, which is more effective for learning than static questions. Method: HTML forms, Vanilla JS. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 400px;
+            }
+        }
+    </style>
+</head>
+<body class="text-slate-800">
+
+    <header id="header" class="bg-white/80 backdrop-blur-md sticky top-0 z-50 shadow-sm">
+        <nav class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex-shrink-0">
+                    <h1 class="text-xl font-bold text-teal-600">Teorema Pythagoras</h1>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-4">
+                        <a href="#pendahuluan" class="text-slate-600 hover:bg-teal-500 hover:text-white px-3 py-2 rounded-md text-sm font-medium">Pendahuluan</a>
+                        <a href="#konsep" class="text-slate-600 hover:bg-teal-500 hover:text-white px-3 py-2 rounded-md text-sm font-medium">Konsep</a>
+                        <a href="#kalkulator" class="text-slate-600 hover:bg-teal-500 hover:text-white px-3 py-2 rounded-md text-sm font-medium">Kalkulator</a>
+                        <a href="#latihan" class="text-slate-600 hover:bg-teal-500 hover:text-white px-3 py-2 rounded-md text-sm font-medium">Latihan</a>
+                        <a href="#refleksi" class="text-slate-600 hover:bg-teal-500 hover:text-white px-3 py-2 rounded-md text-sm font-medium">Refleksi</a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section id="hero" class="bg-teal-50 py-16 sm:py-24">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <h2 class="text-4xl font-bold tracking-tight text-teal-800 sm:text-5xl lg:text-6xl">Memahami Teorema Pythagoras</h2>
+                <p class="mt-4 max-w-2xl mx-auto text-lg text-teal-700">Sebuah perjalanan interaktif untuk siswa kelas 8 SMP dalam memahami dan menerapkan salah satu rumus paling fundamental dalam matematika.</p>
+            </div>
+        </section>
+
+        <section id="pendahuluan" class="py-16 sm:py-24">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <h3 class="text-3xl font-bold text-slate-900">Pendahuluan: Pythagoras di Sekitar Kita</h3>
+                    <p class="mt-3 max-w-2xl mx-auto text-md text-slate-600">Pernahkah kamu berpikir bagaimana cara mengukur panjang sisi miring sebuah tangga yang bersandar di tembok? Teorema Pythagoras memberikan jawabannya, dan ternyata, segitiga siku-siku ada di mana-mana!</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                    <div class="bg-white p-8 rounded-lg shadow-lg">
+                        <h4 class="text-xl font-semibold mb-4">Studi Kasus: Tangga</h4>
+                        <p class="text-slate-600 mb-4">Jika kita tahu tinggi tembok dan jarak ujung bawah tangga dari tembok, kita bisa menghitung panjang tangga tersebut. Ini adalah contoh klasik penerapan Teorema Pythagoras dalam kehidupan nyata.</p>
+                        <div class="mt-4 p-4 border-l-4 border-teal-500 bg-teal-50 text-teal-800 rounded-r-lg">
+                            Ketiga sisi—tangga (sisi miring), tembok (tinggi), dan lantai (alas)—membentuk sebuah segitiga siku-siku.
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="bg-white p-4 rounded-lg shadow text-center">
+                            <span class="text-4xl">🏸</span>
+                            <p class="mt-2 font-semibold">Lapangan Bulutangkis</p>
+                            <p class="text-sm text-slate-500">Garis diagonal lapangan.</p>
+                        </div>
+                        <div class="bg-white p-4 rounded-lg shadow text-center">
+                            <span class="text-4xl">🌉</span>
+                            <p class="mt-2 font-semibold">Struktur Jembatan</p>
+                            <p class="text-sm text-slate-500">Rangka segitiga penyangga.</p>
+                        </div>
+                         <div class="bg-white p-4 rounded-lg shadow text-center col-span-2">
+                            <span class="text-4xl">🧭</span>
+                            <p class="mt-2 font-semibold">Navigasi</p>
+                            <p class="text-sm text-slate-500">Menghitung jarak terpendek antara dua titik.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="konsep" class="bg-slate-100 py-16 sm:py-24">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <h3 class="text-3xl font-bold text-slate-900">Konsep Inti: Eksperimen Visual</h3>
+                    <p class="mt-3 max-w-2xl mx-auto text-md text-slate-600">Mari kita buktikan teorema ini secara visual. Gunakan slider di bawah untuk mengubah panjang sisi a dan b, dan amati bagaimana luas persegi pada setiap sisi berubah.</p>
+                </div>
+                <div class="bg-white p-6 md:p-8 rounded-lg shadow-lg">
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+                        <div>
+                             <div class="chart-container">
+                                <canvas id="pythagorasCanvas"></canvas>
+                            </div>
+                        </div>
+                        <div class="space-y-6">
+                            <div>
+                                <label for="sideA" class="font-medium">Panjang Sisi a: <span id="sideALabel" class="font-bold text-teal-600">3</span></label>
+                                <input type="range" id="sideA" min="1" max="10" value="3" class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer">
+                            </div>
+                            <div>
+                                <label for="sideB" class="font-medium">Panjang Sisi b: <span id="sideBLabel" class="font-bold text-teal-600">4</span></label>
+                                <input type="range" id="sideB" min="1" max="10" value="4" class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer">
+                            </div>
+                            <div class="text-center bg-slate-50 p-6 rounded-lg">
+                                <p class="text-lg font-semibold">Bunyi Teorema Pythagoras:</p>
+                                <p class="mt-2 text-slate-700">Pada segitiga siku-siku, kuadrat panjang sisi miring (hipotenusa) sama dengan jumlah kuadrat panjang kedua sisi lainnya.</p>
+                                <div class="mt-4 font-mono text-xl md:text-2xl p-4 bg-white border rounded-md text-slate-800" id="formulaDisplay">
+                                    c² = a² + b²
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="kalkulator" class="py-16 sm:py-24">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <h3 class="text-3xl font-bold text-slate-900">Kalkulator & Contoh Soal</h3>
+                    <p class="mt-3 max-w-2xl mx-auto text-md text-slate-600">Gunakan kalkulator ini untuk menyelesaikan masalahmu sendiri. Masukkan nilai dua sisi yang diketahui untuk menemukan sisi yang ketiga.</p>
+                </div>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                    <div class="bg-white p-8 rounded-lg shadow-lg">
+                        <h4 class="text-xl font-semibold mb-4">Kalkulator Pythagoras</h4>
+                        <div class="space-y-4">
+                            <div>
+                                <label for="calcA" class="block text-sm font-medium text-slate-700">Sisi a (alas)</label>
+                                <input type="number" id="calcA" placeholder="Masukkan panjang a" class="mt-1 block w-full px-3 py-2 bg-white border border-slate-300 rounded-md text-sm shadow-sm placeholder-slate-400 focus:outline-none focus:border-teal-500 focus:ring-1 focus:ring-teal-500">
+                            </div>
+                            <div>
+                                <label for="calcB" class="block text-sm font-medium text-slate-700">Sisi b (tinggi)</label>
+                                <input type="number" id="calcB" placeholder="Masukkan panjang b" class="mt-1 block w-full px-3 py-2 bg-white border border-slate-300 rounded-md text-sm shadow-sm placeholder-slate-400 focus:outline-none focus:border-teal-500 focus:ring-1 focus:ring-teal-500">
+                            </div>
+                            <div>
+                                <label for="calcC" class="block text-sm font-medium text-slate-700">Sisi c (miring)</label>
+                                <input type="number" id="calcC" placeholder="Masukkan panjang c" class="mt-1 block w-full px-3 py-2 bg-white border border-slate-300 rounded-md text-sm shadow-sm placeholder-slate-400 focus:outline-none focus:border-teal-500 focus:ring-1 focus:ring-teal-500">
+                            </div>
+                        </div>
+                        <div class="mt-6 flex space-x-4">
+                            <button id="calculateBtn" class="w-full bg-teal-600 text-white font-semibold py-2 px-4 rounded-md hover:bg-teal-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-teal-500 transition duration-150">Hitung</button>
+                            <button id="resetBtn" class="w-full bg-slate-200 text-slate-700 font-semibold py-2 px-4 rounded-md hover:bg-slate-300 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-slate-400 transition duration-150">Reset</button>
+                        </div>
+                        <div id="calcResult" class="mt-6 p-4 bg-slate-50 rounded-md text-center hidden"></div>
+                    </div>
+
+                    <div class="space-y-6">
+                        <div class="bg-white p-6 rounded-lg shadow">
+                            <h5 class="font-semibold mb-2">Contoh Soal 1: Mencari Sisi Miring</h5>
+                            <p class="text-sm text-slate-600 mb-3">Sebuah segitiga siku-siku memiliki alas 6 cm dan tinggi 8 cm. Berapa panjang sisi miringnya?</p>
+                            <p class="font-mono text-sm">
+                                a = 6, b = 8 <br>
+                                c² = 6² + 8² = 36 + 64 = 100 <br>
+                                c = √100 = <span class="font-bold text-teal-600">10 cm</span>
+                            </p>
+                        </div>
+                         <div class="bg-white p-6 rounded-lg shadow">
+                            <h5 class="font-semibold mb-2">Contoh Soal 2: Kasus Tangga</h5>
+                            <p class="text-sm text-slate-600 mb-3">Jarak kaki tangga ke tembok 3 m, tinggi tembok 4 m. Berapa panjang tangga?</p>
+                             <p class="font-mono text-sm">
+                                a = 3, b = 4 <br>
+                                c² = 3² + 4² = 9 + 16 = 25 <br>
+                                c = √25 = <span class="font-bold text-teal-600">5 m</span>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="latihan" class="bg-slate-100 py-16 sm:py-24">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <h3 class="text-3xl font-bold text-slate-900">Latihan Mandiri</h3>
+                    <p class="mt-3 max-w-2xl mx-auto text-md text-slate-600">Uji pemahamanmu! Kerjakan soal-soal berikut dan periksa jawabanmu secara langsung.</p>
+                </div>
+                <div class="max-w-3xl mx-auto space-y-8">
+                    <div class="bg-white p-8 rounded-lg shadow-lg">
+                        <p class="mb-4"><strong>1.</strong> Sebuah segitiga siku-siku memiliki sisi siku-siku 9 cm dan 12 cm. Hitung panjang sisi miringnya!</p>
+                        <div class="flex items-center space-x-4">
+                            <input type="number" id="q1_answer" placeholder="Jawabanmu" class="block w-full px-3 py-2 bg-white border border-slate-300 rounded-md text-sm shadow-sm placeholder-slate-400 focus:outline-none focus:border-teal-500 focus:ring-1 focus:ring-teal-500">
+                            <button data-question="1" data-answer="15" class="check-btn bg-teal-600 text-white font-semibold py-2 px-4 rounded-md hover:bg-teal-700">Periksa</button>
+                        </div>
+                        <div id="q1_feedback" class="mt-3 text-sm"></div>
+                    </div>
+                     <div class="bg-white p-8 rounded-lg shadow-lg">
+                        <p class="mb-4"><strong>2.</strong> Sebuah papan disandarkan ke dinding dengan jarak alas ke dinding 5 m dan tinggi 12 m. Berapa panjang papan tersebut?</p>
+                        <div class="flex items-center space-x-4">
+                            <input type="number" id="q2_answer" placeholder="Jawabanmu" class="block w-full px-3 py-2 bg-white border border-slate-300 rounded-md text-sm shadow-sm placeholder-slate-400 focus:outline-none focus:border-teal-500 focus:ring-1 focus:ring-teal-500">
+                            <button data-question="2" data-answer="13" class="check-btn bg-teal-600 text-white font-semibold py-2 px-4 rounded-md hover:bg-teal-700">Periksa</button>
+                        </div>
+                        <div id="q2_feedback" class="mt-3 text-sm"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="refleksi" class="py-16 sm:py-24">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-3xl mx-auto text-center">
+                    <h3 class="text-3xl font-bold text-slate-900">Penutup & Refleksi</h3>
+                    <p class="mt-4 text-lg text-slate-600">Selamat! Kamu telah menyelesaikan modul pembelajaran interaktif ini. Sekarang, coba renungkan beberapa hal berikut:</p>
+                    <ul class="mt-8 space-y-4 text-left list-disc list-inside bg-white p-6 rounded-lg shadow">
+                        <li>Apa inti dari Teorema Pythagoras yang sudah kamu pelajari hari ini?</li>
+                        <li>Bagaimana teorema ini bisa membantumu dalam kehidupan sehari-hari? Berikan satu contoh baru!</li>
+                        <li>Bagian mana dari pembelajaran ini yang paling membantumu memahami konsep?</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-slate-800 text-white">
+        <div class="container mx-auto py-6 px-4 sm:px-6 lg:px-8 text-center text-sm">
+            <p>&copy; 2025 Pembelajaran Interaktif. Sampai jumpa di pembelajaran berikutnya!</p>
+        </div>
+    </footer>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+
+        const canvas = document.getElementById('pythagorasCanvas');
+        const ctx = canvas.getContext('2d');
+        const sideAInput = document.getElementById('sideA');
+        const sideBInput = document.getElementById('sideB');
+        const sideALabel = document.getElementById('sideALabel');
+        const sideBLabel = document.getElementById('sideBLabel');
+        const formulaDisplay = document.getElementById('formulaDisplay');
+
+        function draw() {
+            const a = parseFloat(sideAInput.value);
+            const b = parseFloat(sideBInput.value);
+            const c = Math.sqrt(a * a + b * b);
+
+            sideALabel.textContent = a.toFixed(1);
+            sideBLabel.textContent = b.toFixed(1);
+
+            formulaDisplay.innerHTML = `
+                <span class="text-red-600">c²</span> = <span class="text-blue-600">a²</span> + <span class="text-green-600">b²</span><br>
+                <span class="text-red-600">${c.toFixed(2)}²</span> = <span class="text-blue-600">${a.toFixed(1)}²</span> + <span class="text-green-600">${b.toFixed(1)}²</span><br>
+                <span class="text-red-600">${(c*c).toFixed(2)}</span> = <span class="text-blue-600">${(a*a).toFixed(2)}</span> + <span class="text-green-600">${(b*b).toFixed(2)}</span>`;
+
+            const scale = 20;
+            const padding = 30;
+            const canvasWidth = canvas.width;
+            const canvasHeight = canvas.height;
+            
+            const container = canvas.parentElement;
+            canvas.width = container.clientWidth;
+            canvas.height = container.clientHeight;
+
+            const originX = canvas.width / 2.5;
+            const originY = canvas.height / 1.5;
+
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            ctx.strokeStyle = '#334155';
+            ctx.lineWidth = 2;
+
+            ctx.fillStyle = 'rgba(71, 85, 105, 0.1)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            ctx.save();
+            ctx.translate(originX, originY);
+
+            ctx.fillStyle = 'rgba(34, 197, 94, 0.5)';
+            ctx.fillRect(0, -b * scale, a * scale, b * scale);
+
+            ctx.fillStyle = 'rgba(59, 130, 246, 0.5)';
+            ctx.fillRect(0, 0, a * scale, a * scale);
+
+            ctx.save();
+            ctx.rotate(Math.atan2(-b, a));
+            ctx.fillStyle = 'rgba(239, 68, 68, 0.5)';
+            ctx.fillRect(0, -c * scale, c * scale, c * scale);
+            ctx.restore();
+
+            ctx.beginPath();
+            ctx.moveTo(0, 0);
+            ctx.lineTo(a * scale, 0);
+            ctx.lineTo(a * scale, -b * scale);
+            ctx.closePath();
+            ctx.stroke();
+
+            ctx.fillStyle = '#1e293b';
+            ctx.font = 'bold 14px Inter';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText('a', a * scale / 2, 15);
+            ctx.fillText('b', a * scale + 15, -b * scale / 2);
+            ctx.save();
+            ctx.translate(a * scale / 2, -b * scale / 2);
+            ctx.rotate(Math.atan2(-b, a));
+            ctx.fillText('c', 0, -15);
+            ctx.restore();
+
+            ctx.restore();
+        }
+
+        sideAInput.addEventListener('input', draw);
+        sideBInput.addEventListener('input', draw);
+        window.addEventListener('resize', draw);
+        draw();
+
+        const calculateBtn = document.getElementById('calculateBtn');
+        const resetBtn = document.getElementById('resetBtn');
+        const calcResult = document.getElementById('calcResult');
+
+        calculateBtn.addEventListener('click', () => {
+            const a = parseFloat(document.getElementById('calcA').value);
+            const b = parseFloat(document.getElementById('calcB').value);
+            const c = parseFloat(document.getElementById('calcC').value);
+
+            calcResult.classList.remove('hidden');
+            calcResult.classList.remove('text-red-700', 'bg-red-50', 'text-green-700', 'bg-green-50');
+
+            if (!isNaN(a) && !isNaN(b) && isNaN(c)) {
+                const result = Math.sqrt(a * a + b * b);
+                calcResult.textContent = `Sisi miring (c) adalah ${result.toFixed(2)}`;
+                calcResult.classList.add('text-green-700', 'bg-green-50');
+            } else if (!isNaN(a) && isNaN(b) && !isNaN(c)) {
+                 if (c <= a) {
+                    calcResult.textContent = 'Error: Sisi miring (c) harus lebih panjang dari sisi siku-siku (a).';
+                    calcResult.classList.add('text-red-700', 'bg-red-50');
+                    return;
+                }
+                const result = Math.sqrt(c * c - a * a);
+                calcResult.textContent = `Sisi tinggi (b) adalah ${result.toFixed(2)}`;
+                 calcResult.classList.add('text-green-700', 'bg-green-50');
+            } else if (isNaN(a) && !isNaN(b) && !isNaN(c)) {
+                 if (c <= b) {
+                    calcResult.textContent = 'Error: Sisi miring (c) harus lebih panjang dari sisi siku-siku (b).';
+                    calcResult.classList.add('text-red-700', 'bg-red-50');
+                    return;
+                }
+                const result = Math.sqrt(c * c - b * b);
+                calcResult.textContent = `Sisi alas (a) adalah ${result.toFixed(2)}`;
+                calcResult.classList.add('text-green-700', 'bg-green-50');
+            } else {
+                calcResult.textContent = 'Mohon masukkan tepat dua nilai sisi untuk menghitung sisi ketiga.';
+                calcResult.classList.add('text-red-700', 'bg-red-50');
+            }
+        });
+
+        resetBtn.addEventListener('click', () => {
+            document.getElementById('calcA').value = '';
+            document.getElementById('calcB').value = '';
+            document.getElementById('calcC').value = '';
+            calcResult.classList.add('hidden');
+            calcResult.textContent = '';
+        });
+
+        document.querySelectorAll('.check-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                const qNum = this.dataset.question;
+                const correctAnswer = parseFloat(this.dataset.answer);
+                const userAnswer = parseFloat(document.getElementById(`q${qNum}_answer`).value);
+                const feedbackEl = document.getElementById(`q${qNum}_feedback`);
+
+                if (userAnswer === correctAnswer) {
+                    feedbackEl.textContent = 'Benar! Jawaban yang bagus.';
+                    feedbackEl.className = 'mt-3 text-sm font-semibold text-green-600';
+                } else {
+                    feedbackEl.textContent = 'Belum tepat. Coba hitung kembali!';
+                    feedbackEl.className = 'mt-3 text-sm font-semibold text-red-600';
+                }
+            });
+        });
+
+        const header = document.getElementById('header');
+        let lastScrollY = window.scrollY;
+        window.addEventListener('scroll', () => {
+            if (lastScrollY < window.scrollY) {
+                header.classList.add('-translate-y-full');
+            } else {
+                header.classList.remove('-translate-y-full');
+            }
+            lastScrollY = window.scrollY;
+        });
+
+    });
+    </script>
+</body>
+</html>
